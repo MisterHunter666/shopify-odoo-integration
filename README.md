@@ -20,6 +20,42 @@ Proyecto de integración backend para sincronizar información entre Shopify y O
 - Docker Compose
 - Pytest, Respx y Ruff
 
+## Arquitectura
+
+El proyecto utiliza una arquitectura modular basada en Python:
+
+- **Shopify:** plataforma de comercio electrónico, cuya integración se realizará mediante GraphQL Admin API.
+- **Backend Python:** responsable de gestionar la configuración, las credenciales y la lógica de integración.
+- **Odoo 19:** sistema ERP al que nos conectamos mediante su API externa JSON-2.
+- **PostgreSQL 15:** base de datos utilizada por Odoo.
+- **Docker Compose:** permite levantar los servicios de Odoo y PostgreSQL en el entorno local.
+
+### Estructura principal
+
+```text
+shopify-odoo-integration/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── scripts/
+│   └── test_odoo_connection.py
+├── src/
+│   └── shopify_odoo_integration/
+│       ├── __init__.py
+│       ├── config.py
+│       └── odoo_client.py
+├── tests/
+│   ├── test_config.py
+│   └── test_odoo_client.py
+├── .env.example
+├── .gitignore
+├── .python-version
+├── compose.yaml
+├── pyproject.toml
+├── README.md
+└── uv.lock
+```
+
 ## Estado actual
 
 - [x] Entorno Python y dependencias configurados.
@@ -30,7 +66,7 @@ Proyecto de integración backend para sincronizar información entre Shopify y O
 - [ ] Cliente Shopify GraphQL Admin API.
 - [ ] Integración de productos y variantes.
 - [ ] Sincronización de pedidos y stock.
-- [ ] Automatización CI con GitHub Actions.
+- [x] Automatización CI con GitHub Actions.
 
 ## Requisitos previos
 
@@ -41,21 +77,41 @@ Proyecto de integración backend para sincronizar información entre Shopify y O
 
 ## Configuración local
 
-1. Cloná el repositorio.
-2. Instalá las dependencias:
+1. Cloná el repositorio:
+
+   ```bash
+   git clone https://github.com/MisterHunter666/shopify-odoo-integration.git
+   ```
+
+2. Ingresá a la carpeta del proyecto:
+
+   ```bash
+   cd shopify-odoo-integration
+   ```
+
+3. Instalá las dependencias:
 
    ```bash
    uv sync --dev
    ```
 
-3. Copiá la plantilla de variables de entorno:
+4. Copiá la plantilla de variables de entorno.
+
+   **En Git Bash:**
 
    ```bash
    cp .env.example .env
    ```
 
-4. Completá `.env` con las credenciales de tu entorno local. No compartas ni publiques este archivo.
-5. Iniciá Odoo y PostgreSQL:
+   **En PowerShell:**
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+5. Completá `.env` con las credenciales de tu entorno local. No compartas ni publiques este archivo.
+
+6. Iniciá Odoo y PostgreSQL:
 
    ```bash
    docker compose up -d
